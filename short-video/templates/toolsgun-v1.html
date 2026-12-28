@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="short.css">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url("file:///Users/herdoy/projects/toolsgun/public/fonts/ibm-plex-sans-5.3.1/ibm-plex-sans-latin-400-normal.woff2")}
+@font-face{font-family:Plex;font-weight:700;src:url("file:///Users/herdoy/projects/toolsgun/public/fonts/ibm-plex-sans-5.3.1/ibm-plex-sans-latin-700-normal.woff2")}
+:root{--font:Plex;--display:Plex;--bg:#00566e;--bg2:#0a7c9c;--bg3:#003444;--hot:#ffd35c;--good:#19a974;--bad:#ff6b5e;--card-ink:#0d2b33}
+.mark{position:absolute;right:-220px;bottom:120px;width:900px;height:900px;opacity:.08;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.price{font-size:120px;font-weight:700;background:#fff;color:#0d2b33;border-radius:36px;padding:26px 60px;position:relative}
+.price i{position:absolute;left:-20px;right:-20px;top:50%;height:16px;background:var(--bad);border-radius:8px;transform-origin:left;animation:wipe .35s both;animation-delay:calc(var(--w1) * 1s)}
+.trio{display:flex;gap:22px;align-items:flex-end;justify-content:center;margin:0 -50px}
+.trio .phone{width:316px;height:600px;border-radius:46px;padding:11px}.trio .phone>div{border-radius:36px}
+.trio .phone:nth-child(2){transform:translateY(-70px)}
+.trio .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+.trio .chip{font-size:28px;padding:10px 18px;white-space:nowrap}
+</style></head>
+<body data-tail="2.2">
+<div class="bg"></div>
+<svg class="mark" viewBox="0 0 32 32"><path fill-rule="evenodd" fill="#fff" d="M16 7.5l7.36 4.25v8.5L16 24.5l-7.36-4.25v-8.5zM16 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM14.5 2.5h3v3.75h-3zM14.5 25.75h3v3.75h-3zM2.75 14.5H7v3H2.75zM25 14.5h4.25v3H25z"/></svg>
+
+<!-- 0 hook: moves from the first frame -->
+<section class="scene" data-line="0">
+  <div class="price pop">$9.99/mo<i></i></div>
+  <div class="h2 up" style="--d:.15">Stop paying for<br><span class="hot">simple tools</span></div>
+</section>
+
+<!-- 1 the number -->
+<section class="scene" data-line="1">
+  <div class="brand drop"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fff"/><path fill-rule="evenodd" fill="#00566e" d="M16 7.5l7.36 4.25v8.5L16 24.5l-7.36-4.25v-8.5zM16 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM14.5 2.5h3v3.75h-3zM14.5 25.75h3v3.75h-3zM2.75 14.5H7v3H2.75zM25 14.5h4.25v3H25z"/></svg>toolsgun</div>
+  <b class="num hot pop" style="--d:.2" data-count="290" data-dur="1" data-at="0.2">0</b>
+  <div class="h2 up" style="--d:.5">free online tools</div>
+</section>
+
+<!-- 2 proof: real pages, shot with `shortvideo shot` -->
+<section class="scene" data-line="2">
+  <div class="trio">
+    <div class="wrap from-l" style="--d:0"><div class="phone"><div><img src="assets/tool1.png"></div></div><span class="chip">Background Remover</span></div>
+    <div class="wrap up" style="--d:calc(var(--w3))"><div class="phone"><div><img src="assets/tool2.png"></div></div><span class="chip">Merge PDF</span></div>
+    <div class="wrap from-r" style="--d:calc(var(--w5))"><div class="phone"><div><img src="assets/tool3.png"></div></div><span class="chip">Video Compressor</span></div>
+  </div>
+</section>
+
+<!-- 3 benefits, each on its spoken word -->
+<section class="scene left" data-line="3">
+  <div class="list">
+    <div class="from-l" style="--d:var(--w0)"><span class="tick"></span>No account</div>
+    <div class="from-l" style="--d:var(--w2)"><span class="tick"></span>No sign-up</div>
+    <div class="from-l" style="--d:var(--w4)"><span class="tick"></span>Files stay on your device</div>
+  </div>
+</section>
+
+<!-- 4 call to action + end card -->
+<section class="scene" data-line="4">
+  <div class="kicker fade">290 free tools</div>
+  <div class="h1 up">Find your<br><span class="hot">tool</span></div>
+  <div class="url pop pulse" style="--d:.4">toolsgun.com</div>
+</section>
+<section class="scene" data-line="end">
+  <div class="brand pop"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#fff"/><path fill-rule="evenodd" fill="#00566e" d="M16 7.5l7.36 4.25v8.5L16 24.5l-7.36-4.25v-8.5zM16 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM14.5 2.5h3v3.75h-3zM14.5 25.75h3v3.75h-3zM2.75 14.5H7v3H2.75zM25 14.5h4.25v3H25z"/></svg>toolsgun</div>
+  <div class="p fade" style="--d:.3">Free tools that run in your browser</div>
+  <div class="url up" style="--d:.45">toolsgun.com</div>
+</section>
+
+<div id="captions"></div><i id="progress"></i>
+<script src="runtime.js"></script>
+</body></html>

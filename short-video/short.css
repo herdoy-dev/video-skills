@@ -1,0 +1,153 @@
+/* short-video base: 1080x1920 stage, scenes, entry animations, captions, common blocks.
+   A template sets the brand tokens (--bg, --bg2, --ink, --accent, --hot, --font, --display).
+   Shorts safe area: nothing important in the top 250 px, bottom 420 px or right 160 px.
+   A scene's content box is 900 x 1040 px (y 270 to 1310); the captions sit under it. Keep each scene's content inside that. */
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg, #00566e); }
+body { font-family: var(--font, system-ui), sans-serif; color: var(--ink, #fff); position: relative; }
+
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(1100px 900px at 85% 8%, var(--bg2, #0a7c9c) 0%, transparent 60%),
+  radial-gradient(1000px 900px at 0% 100%, var(--bg3, #003444) 0%, transparent 65%), var(--bg, #00566e); }
+.bg::after { content: ""; position: absolute; inset: -80px; opacity: .07;
+  background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 60px 60px; animation: drift 12s linear infinite; }
+@keyframes drift { to { transform: translate(60px, 60px); } }
+
+.scene { position: absolute; inset: 0; padding: 270px 90px 610px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; gap: 36px; opacity: 0; visibility: hidden; }
+.scene.on { opacity: 1; visibility: visible; }
+.scene.left { align-items: flex-start; text-align: left; }
+
+/* entry animations: run on the scene's clock; --d = delay in seconds, or use calc(var(--w3) * 1s) for "on the 4th word" */
+.up, .pop, .from-l, .from-r, .zoom, .fade, .wipe, .drop { animation-duration: .5s; animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.2, .9, .25, 1.15); animation-delay: calc(var(--d, 0) * 1s); }
+.up { animation-name: up; } .pop { animation-name: pop; } .from-l { animation-name: from-l; } .from-r { animation-name: from-r; }
+.zoom { animation-name: zoom; animation-duration: .35s; } .fade { animation-name: fade; animation-timing-function: ease-out; }
+.wipe { animation-name: wipe; animation-timing-function: cubic-bezier(.7, 0, .2, 1); } .drop { animation-name: drop; }
+@keyframes up { from { opacity: 0; transform: translateY(90px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes from-l { from { opacity: 0; transform: translateX(-160px); } }
+@keyframes from-r { from { opacity: 0; transform: translateX(160px); } }
+@keyframes zoom { from { opacity: 0; transform: scale(1.6); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-140px) rotate(-6deg); } }
+/* loops, so nothing sits still for more than 2 s */
+.float { animation: float 3s ease-in-out infinite; } @keyframes float { 50% { transform: translateY(-18px); } }
+.pulse { animation: pulse 1.2s ease-in-out infinite; } @keyframes pulse { 50% { transform: scale(1.06); } }
+.push { animation: push 8s linear both; } @keyframes push { from { transform: scale(1); } to { transform: scale(1.12); } }
+.shake { animation: shake .5s both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes shake { 20% { transform: translateX(-14px) rotate(-2deg); } 40% { transform: translateX(12px) rotate(2deg); } 60% { transform: translateX(-8px); } 80% { transform: translateX(6px); } }
+
+/* type */
+.kicker { font-size: 40px; letter-spacing: 8px; text-transform: uppercase; opacity: .85; font-weight: 700; }
+.h1 { font-family: var(--display, var(--font)), sans-serif; font-size: 150px; line-height: .98; font-weight: 700; letter-spacing: -4px; }
+.h2 { font-family: var(--display, var(--font)), sans-serif; font-size: 104px; line-height: 1.02; font-weight: 700; letter-spacing: -2.5px; }
+.h3 { font-size: 62px; line-height: 1.12; font-weight: 700; }
+.p { font-size: 46px; line-height: 1.25; opacity: .92; }
+.hot { color: var(--hot, #ffd35c); } .strike { text-decoration: line-through; text-decoration-thickness: 10px; text-decoration-color: var(--bad, #ff6b5e); opacity: .8; }
+.num { font-family: var(--display, var(--font)), sans-serif; font-size: 300px; line-height: .9; font-weight: 700; letter-spacing: -10px; font-variant-numeric: tabular-nums; }
+
+/* blocks */
+.chip { display: inline-flex; align-items: center; gap: 16px; font-size: 44px; font-weight: 700; padding: 18px 36px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 2px solid rgba(255, 255, 255, .32); }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.card { width: 100%; background: #fff; color: var(--card-ink, #0d2b33); border-radius: 44px; padding: 44px 48px; box-shadow: 0 40px 90px rgba(0, 0, 0, .35); text-align: left; }
+.badge { display: inline-block; font-size: 40px; font-weight: 700; padding: 12px 30px; border-radius: 16px; background: var(--hot, #ffd35c); color: #1a1a1a; }
+.brand { display: flex; align-items: center; gap: 24px; font-size: 84px; font-weight: 700; letter-spacing: -2px; }
+.brand svg, .brand img { width: 112px; height: 112px; }
+.url { font-size: 60px; font-weight: 700; background: #fff; color: var(--bg, #00566e); padding: 22px 54px; border-radius: 24px; }
+.tick, .cross { width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 40px; font-weight: 700; color: #fff; }
+.tick { background: var(--good, #19a974); } .tick::before { content: "✓"; }
+.cross { background: var(--bad, #ff6b5e); } .cross::before { content: "✕"; }
+.list { display: flex; flex-direction: column; gap: 44px; width: 100%; }
+.list > div { display: flex; align-items: center; gap: 32px; font-size: 74px; line-height: 1.05; font-weight: 700; text-align: left; }
+.list .tick, .list .cross { width: 92px; height: 92px; font-size: 56px; }
+
+/* phone with a real screenshot (shortvideo shot <url> assets/x.png); .scroll moves a long page */
+.phone { width: 560px; height: 1010px; border-radius: 72px; background: #0b0f14; padding: 18px; box-shadow: 0 50px 110px rgba(0, 0, 0, .45); flex: none; }
+.phone > div { width: 100%; height: 100%; border-radius: 56px; overflow: hidden; background: #fff; }
+.phone img { width: 100%; display: block; }
+.phone img.scroll { animation: scroll var(--scroll-dur, 4s) ease-in-out both; animation-delay: calc(var(--d, .6) * 1s); }
+@keyframes scroll { to { transform: translateY(calc(-100% + 974px)); } }
+
+/* comparison table: .vs > .row (name + cells). Only for facts in research.md (see SKILL.md). */
+.vs { width: 100%; display: flex; flex-direction: column; gap: 18px; }
+.vs .row { display: grid; grid-template-columns: 1fr repeat(var(--cols, 3), 150px); align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, .12); border-radius: 28px; padding: 22px 30px; font-size: 46px; font-weight: 700; text-align: left; }
+.vs .row > :not(:first-child) { justify-self: center; }
+.vs .head { background: none; font-size: 30px; letter-spacing: 2px; text-transform: uppercase; opacity: .8; padding-block: 0; }
+.vs .us { background: #fff; color: var(--bg, #00566e); transform: scale(1.04); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+.vs small { display: block; font-size: 28px; font-weight: 400; opacity: .75; }
+.source { font-size: 26px; opacity: .7; }
+
+/* captions: word by word, inside the safe area */
+#captions { position: absolute; left: 70px; right: 170px; bottom: 455px; text-align: center; font-size: 76px; font-weight: 700; line-height: 1.1;
+  letter-spacing: -1px; text-shadow: 0 6px 0 rgba(0, 0, 0, .35), 0 0 30px rgba(0, 0, 0, .45); z-index: 9; }
+#captions span { display: inline-block; opacity: .55; margin: 0 .13em; }
+#captions .said { opacity: 1; }
+#captions .now { opacity: 1; color: var(--hot, #ffd35c); transform: scale(1.12); }
+#progress { position: absolute; left: 0; top: 0; height: 10px; background: var(--hot, #ffd35c); z-index: 9; }
+
+/* ---- 3D + glass (owner, 2026-12-14): every element has depth. Scenes are 3D stages; entry animations turn in space and
+   then keep a slow tilt; blocks are frosted glass over moving light. Add class "flat" to an element to opt out of the tilt. ---- */
+.bg::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(420px 420px at 18% 30%, var(--orb1, rgba(255, 211, 92, .55)) 0%, transparent 70%),
+  radial-gradient(520px 520px at 85% 55%, var(--orb2, rgba(80, 220, 255, .55)) 0%, transparent 70%),
+  radial-gradient(460px 460px at 30% 78%, var(--orb3, rgba(120, 255, 200, .35)) 0%, transparent 70%);
+  filter: blur(30px); animation: orbs 9s ease-in-out infinite alternate; }
+@keyframes orbs { from { transform: translate(-60px, -40px) scale(1); } to { transform: translate(70px, 60px) scale(1.15); } }
+.scene { perspective: 1500px; perspective-origin: 50% 40%; transform-style: preserve-3d; }
+.scene > * { transform-style: preserve-3d; }
+.up, .pop, .from-l, .from-r, .zoom, .drop { animation-duration: .65s, 6s; animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none; animation-timing-function: cubic-bezier(.2, .9, .25, 1.12), ease-in-out;
+  animation-delay: calc(var(--d, 0) * 1s), calc(var(--d, 0) * 1s + .65s); }
+.up { animation-name: up, tilt; } .pop { animation-name: pop, tilt-b; } .from-l { animation-name: from-l, tilt; }
+.from-r { animation-name: from-r, tilt-b; } .zoom { animation-name: zoom, tilt; } .drop { animation-name: drop, tilt-b; }
+.flat { animation-name: fade !important; }
+@keyframes up { from { opacity: 0; transform: translateY(120px) rotateX(-65deg) scale(.9); } }
+@keyframes pop { from { opacity: 0; transform: scale(.35) rotateY(-80deg) translateZ(-200px); } }
+@keyframes from-l { from { opacity: 0; transform: translateX(-260px) rotateY(70deg); } }
+@keyframes from-r { from { opacity: 0; transform: translateX(260px) rotateY(-70deg); } }
+@keyframes zoom { from { opacity: 0; transform: translateZ(600px) rotateX(25deg); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-220px) rotateX(80deg) rotateZ(-8deg); } }
+/* the idle tilt uses the separate `rotate` property, so it adds to whatever transform the element has */
+@keyframes tilt { 0%, 100% { rotate: 1 .4 0 5deg; } 50% { rotate: -.6 1 0 -8deg; } }
+@keyframes tilt-b { 0%, 100% { rotate: -.5 1 0 -7deg; } 50% { rotate: .8 .6 0 6deg; } }
+
+/* extruded type */
+.h1, .h2, .num { text-shadow: 0 2px 0 rgba(0, 0, 0, .18), 0 4px 0 rgba(0, 0, 0, .16), 0 6px 0 rgba(0, 0, 0, .14), 0 8px 0 rgba(0, 0, 0, .12),
+  0 10px 0 rgba(0, 0, 0, .1), 0 22px 36px rgba(0, 0, 0, .4); }
+.h3, .kicker, .p { text-shadow: 0 3px 0 rgba(0, 0, 0, .2), 0 12px 24px rgba(0, 0, 0, .35); }
+
+/* glass */
+.glass, .chip, .card, .list > div, .vs .row:not(.head), .kicker {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .1) 55%, rgba(255, 255, 255, .2));
+  -webkit-backdrop-filter: blur(26px) saturate(1.6); backdrop-filter: blur(26px) saturate(1.6);
+  border: 2px solid rgba(255, 255, 255, .5); color: #fff;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .38), inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(0, 0, 0, .12); }
+.list > div { padding: 30px 38px; border-radius: 36px; }
+.kicker { padding: 14px 36px; border-radius: 999px; font-size: 36px; letter-spacing: 6px; opacity: 1; }
+.card { color: #fff; }
+.badge { background: linear-gradient(135deg, #fff3b8, var(--hot, #ffd35c) 45%, #e9b732); border: 2px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 10px 0 #b8891a, 0 30px 60px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .9); border-radius: 22px; }
+.url { background: linear-gradient(135deg, #fff, #dff3f8); border: 2px solid #fff;
+  box-shadow: 0 12px 0 rgba(0, 40, 52, .55), 0 40px 80px rgba(0, 0, 0, .45), inset 0 3px 0 #fff; }
+.tick, .cross { box-shadow: 0 6px 0 rgba(0, 0, 0, .25), inset 0 3px 0 rgba(255, 255, 255, .5); }
+.phone { background: linear-gradient(135deg, #2a323c, #06090d); border: 2px solid rgba(255, 255, 255, .35);
+  box-shadow: 14px 14px 0 rgba(0, 0, 0, .35), 0 60px 120px rgba(0, 0, 0, .5), inset 0 2px 0 rgba(255, 255, 255, .4); }
+.brand svg, .brand img { filter: drop-shadow(0 10px 0 rgba(0, 40, 52, .5)) drop-shadow(0 24px 30px rgba(0, 0, 0, .4)); }
+.brand { text-shadow: 0 4px 0 rgba(0, 0, 0, .2), 0 16px 30px rgba(0, 0, 0, .4); }
+/* a moving highlight across glass */
+.glass, .chip, .card, .list > div, .badge, .url { position: relative; overflow: hidden; }
+.glass::after, .chip::after, .card::after, .list > div::after, .badge::after, .url::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg);
+  animation: sheen 3.2s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 1s + .5s); }
+@keyframes sheen { 0% { left: -40%; } 45%, 100% { left: 130%; } }
+#captions:not(:empty) { left: 60px; right: 60px; margin: 0 auto; width: fit-content; max-width: 900px; padding: 20px 44px; border-radius: 40px;
+  background: linear-gradient(135deg, rgba(0, 30, 40, .55), rgba(0, 30, 40, .35)); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+  border: 2px solid rgba(255, 255, 255, .35); box-shadow: 0 24px 60px rgba(0, 0, 0, .4), inset 0 2px 0 rgba(255, 255, 255, .35); }
+/* captions hang from a fixed top edge, so a second line grows down and never climbs into the scene */
+#captions { top: 1340px; bottom: auto; font-size: 66px; white-space: nowrap; }
+#captions .now { transform: scale(1.05); } #captions span { margin: 0 .16em; }

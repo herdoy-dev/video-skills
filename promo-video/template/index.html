@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root { --bg: #0a0b0e; --accent: #44f797; --ink: #fff; --dim: rgba(255,255,255,.6); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#stage, #world, .scene, .fill { position: absolute; inset: 0; }
+.scene { visibility: hidden; } .scene.on { visibility: visible; }
+.w { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+.h0 { font-weight: 800; font-size: 128px; letter-spacing: -0.04em; line-height: 1.05; text-align: center; }
+.sub { font-weight: 500; font-size: 40px; color: var(--dim); text-align: center; }
+.accent { color: var(--accent); }
+.blob { position: absolute; width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(circle, rgba(68,247,151,.3), transparent 62%); }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; mix-blend-mode: screen; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module" src="/promo.js"></script>
+</body>
+</html>

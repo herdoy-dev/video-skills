@@ -1,0 +1,7 @@
+{
+  "say": { "acme": "ack me" },
+  "takes": [
+    ["l0", 1.02, "Great videos start with a clear idea."],
+    ["l1", 1.0, "Start creating today, at acme dot com."]
+  ]
+}

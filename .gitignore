@@ -1,0 +1,9 @@
+# Only the two video skills are tracked; every other skill folder stays out.
+/*
+!/.gitignore
+!/README.md
+!/promo-video/
+!/short-video/
+__pycache__/
+*.pyc
+.DS_Store
